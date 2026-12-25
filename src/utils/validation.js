@@ -67,8 +67,25 @@ const validateObjectId = (id, label = "ID") => {
   }
 };
 
+const validateEditProfileData = (req) => {
+  const allowedEditFields = [
+    "firstName",
+    "lastName",
+    "gender",
+    "about",
+    "age",
+    "photoUrl",
+    "skills",
+  ];
+  const isEditAllowed = Object.keys(req.body).every((field) =>
+    allowedEditFields.includes(field),
+  );
+  return isEditAllowed;
+};
+
 module.exports = {
   validateSignUpData,
   validatePatchData,
   validateObjectId,
+  validateEditProfileData,
 };
